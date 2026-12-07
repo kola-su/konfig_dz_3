@@ -40,7 +40,7 @@ class Evaluator(Transformer):
         """Keep the key position for duplicate diagnostics."""
         return name, value
 
-    def table(self, *pairs):
+    def table(self, _keyword, *pairs):
         """Build a dictionary with unique keys."""
         result = {}
         for name, value in pairs:

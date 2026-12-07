@@ -1,19 +1,21 @@
 start: declaration* value
-declaration: "var" NAME ":=" value ";"
+declaration: "var" name ":=" value ";"
 ?value: OCTAL -> octal
       | STRING -> string
       | table
       | expression
-table: "table" "(" [pair ("," pair)*] ")"
-pair: NAME "=>" value
+table: TABLE "(" [pair ("," pair)*] ")"
+pair: name "=>" value
 expression: "#[" operator operand+ "]"
 ?operator: "+" -> add
          | "abs" -> absolute
          | "max" -> maximum
-?operand: value | DECIMAL -> decimal | NAME -> reference
+?operand: value | DECIMAL -> decimal | name -> reference
+?name: NAME | TABLE
+TABLE: "table"
 NAME: /[a-z]+/
-OCTAL.2: /0[oO][0-7]+/
-DECIMAL: /-?[0-9]+/
+OCTAL.2: /0[oO][0-7]+(?![a-zA-Z0-9])/
+DECIMAL: /-?[0-9]+(?![a-zA-Z0-9])/
 STRING: /'[^'\r\n]*'/
 %ignore /(?s:\(\*.*?\*\))/
 %import common.WS
